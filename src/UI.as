@@ -646,6 +646,14 @@ void DrawOverCampaignPage(CGameManialinkPage@ Page) {
         return;
     }
 
+    if (true
+        and S_UIMedalsLearn
+        and campaignName == "\u0092|Campaign|Learn"
+    ) {
+        DrawCampaign(cast<CGameManialinkFrame>(Page.GetFirstChild("frame-maps")), CampaignUid("learn"));
+        return;
+    }
+
     string clubName;
     auto ClubLink = cast<CGameManialinkFrame>(Page.GetFirstChild("button-club"));
     if (true

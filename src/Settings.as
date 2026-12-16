@@ -35,6 +35,7 @@
 /*[Setting hidden category="UI Medals"]*/bool S_UIMedalsAlwaysPlayground   = false;
 [Setting hidden category="UI Medals"]    bool S_UIMedalsClubCampaign       = true;
 [Setting hidden category="UI Medals"]    bool S_UIMedalsGrand              = true;
+[Setting hidden category="UI Medals"]    bool S_UIMedalsLearn              = true;
 [Setting hidden category="UI Medals"]    bool S_UIMedalsLiveCampaign       = true;
 [Setting hidden category="UI Medals"]    bool S_UIMedalsLiveTotd           = false;
 [Setting hidden category="UI Medals"]    bool S_UIMedalsSeasonalCampaign   = true;
@@ -246,6 +247,7 @@ void Settings_MedalsInUI() {
             pluginMeta.GetSetting("S_UIMedalsLiveTotd").Reset();
             pluginMeta.GetSetting("S_UIMedalsWeekly").Reset();
             pluginMeta.GetSetting("S_UIMedalsGrand").Reset();
+            pluginMeta.GetSetting("S_UIMedalsLearn").Reset();
         }
 
         S_UIMedalsSoloMenu         = UI::Checkbox("Solo menu",                S_UIMedalsSoloMenu);
@@ -261,6 +263,7 @@ void Settings_MedalsInUI() {
         S_UIMedalsGrand            = UI::Checkbox("Weekly Grands",            S_UIMedalsGrand);
         HoverTooltipSetting("Currently only shows on the campaign page");
         S_UIMedalsWeekly           = UI::Checkbox("Weekly Shorts",            S_UIMedalsWeekly);
+        S_UIMedalsLearn            = UI::Checkbox("Learn campaign",           S_UIMedalsLearn);
 
         UI::Separator();
 
