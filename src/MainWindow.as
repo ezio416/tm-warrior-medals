@@ -463,23 +463,30 @@ void Tab_Other(const bool detached = false) {  // TODO redo, too many campaigns 
         dictionary uniqueClubs;
         Campaign@[] unofficialCampaigns;
 
-        float unofficialCampaignMaxLength = 0.0f;
-
-        const vec2 buttonSize = vec2(scale * 151.0f, scale * 25.0f);
+        float campaignNameMaxLength = 0.0f;
 
         for (uint i = 0; i < campaignsArr.Length; i++) {
             Campaign@ campaign = campaignsArr[i];
             if (false
                 or campaign is null
                 or campaign.type != WarriorMedals::CampaignType::Other
+                or campaign.official
             ) {
                 continue;
             }
 
-            if (!campaign.official) {
-                uniqueClubs.Set(campaign.clubName, 0);
-                unofficialCampaigns.InsertLast(campaign);
-                unofficialCampaignMaxLength = Math::Max(unofficialCampaignMaxLength, UI::MeasureString(campaign.nameStripped).x);
+            uniqueClubs.Set(campaign.clubName, 0);
+            unofficialCampaigns.InsertLast(campaign);
+            campaignNameMaxLength = Math::Max(campaignNameMaxLength, UI::MeasureString(campaign.nameStripped).x);
+        }
+
+        for (uint i = 0; i < campaignsArr.Length; i++) {
+            Campaign@ campaign = campaignsArr[i];
+            if (false
+                or campaign is null
+                or campaign.type != WarriorMedals::CampaignType::Other
+                or !campaign.official
+            ) {
                 continue;
             }
 
@@ -488,7 +495,10 @@ void Tab_Other(const bool detached = false) {  // TODO redo, too many campaigns 
             }
 
             UI::PushStyleColor(UI::Col::Text, S_ColorButtonFont);
-            if (UI::Button(Shadow() + campaign.nameStripped + "###button-" + campaign.uid, buttonSize)) {
+            if (UI::Button(
+                Shadow() + campaign.nameStripped + "###button-" + campaign.uid,
+                vec2(campaignNameMaxLength + scale * 15.0f, scale * 25.0f)
+            )) {
                 const int index2 = activeOtherCampaigns.FindByRef(campaign);
                 if (index2 > -1) {
                     activeOtherCampaigns.RemoveAt(index2);
@@ -514,7 +524,7 @@ void Tab_Other(const bool detached = false) {  // TODO redo, too many campaigns 
 
             index = 0;
 
-            const vec2 buttonSize2 = vec2(unofficialCampaignMaxLength + scale * 15.0f, scale * 25.0f);
+            const vec2 buttonSize2 = vec2(campaignNameMaxLength + scale * 15.0f, scale * 25.0f);
 
             for (uint j = 0; j < unofficialCampaigns.Length; j++) {
                 Campaign@ campaign = unofficialCampaigns[j];
