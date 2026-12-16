@@ -3,6 +3,7 @@ name = "Warrior Medals"
 author = "Ezio"
 category = "Race"
 version = "1.12.2"
+siteid = 590
 
 [script]
 dependencies = [ "NadeoServices" ]
